@@ -5,6 +5,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BeritaController;
 use App\Models\Matakuliah;
 
 Route::get('/', function () {
@@ -52,6 +53,8 @@ Route::get('/status/{status}', function (string $status) {
 
 
 Route::view('/layanan', 'layanan')->name('layanan');
+
+Route::view('/images', 'image')->name('image');
 Route::get('/bantuan', function () {
 return view('bantuan', ['telepon' => '(024) 1234567']);
 })->name('bantuan');
@@ -74,6 +77,7 @@ Route::fallback(function () {
 });
 
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
+Route::get('/image', [ProdukController::class, 'index'])->name('image.index');
 Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('produk.show');
 Route::resource('produk', ProdukController::class); // 7 route CRUD sekaligus
 
@@ -97,10 +101,19 @@ Route::get('/products',
 
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
+
 Route::get('/jurusan/create', [JurusanController::class, 'create'])
     ->name('jurusan.create');
+
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
+
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
@@ -113,3 +126,15 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
     ->name('matakuliah.store');
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'detail']);
+
+
+
+
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');
