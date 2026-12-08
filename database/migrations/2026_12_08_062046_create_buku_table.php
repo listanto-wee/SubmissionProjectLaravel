@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('jurusans', function (Blueprint $table) {
-            $table->string('jenjang', 20);
-            $table->string('akreditasi', 10);
-            $table->text('keterangan');
+        Schema::create('buku', function (Blueprint $table) {
+            $table->id();
+            $table->string('judul');
+            $table->timestamps();
         });
     }
 
@@ -23,8 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('jurusans', function (Blueprint $table) {
-            $table->dropColumn(['jenjang', 'akreditasi', 'keterangan']);
-        });
+        Schema::dropIfExists('buku');
     }
 };
